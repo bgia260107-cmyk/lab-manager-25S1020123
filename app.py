@@ -38,3 +38,4 @@ if __name__ == "__main__":
     print("Quản lý thiết bị phòng Lab")
     print("Mượn TB01 lần 1:", muon_thiet_bi("TB01", "SV001", 3))
     print("Mượn TB01 lần 2:", muon_thiet_bi("TB01", "SV002", 2))
+    print("Số thiết bị đang mượn:", xem_dang_muon())
