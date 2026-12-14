@@ -31,11 +31,22 @@ def xem_dang_muon():
 
 
 def tra_thiet_bi(ma_tb, so_ngay_giu):
-    pass
+    for tb in thiet_bi:
+        if tb["ma"] == ma_tb:
+            if tb["nguoi_muon"] is None:
+                return -1
+            so_ngay_qua_han = so_ngay_giu - tb["so_ngay"]
+            tien_phat = so_ngay_qua_han * MUC_PHAT if so_ngay_qua_han > 0 else 0
+            tb["nguoi_muon"] = None
+            tb["so_ngay"] = 0
+            return tien_phat
+    return -1
 
 
 if __name__ == "__main__":
     print("Quản lý thiết bị phòng Lab")
-    print("Mượn TB01 lần 1:", muon_thiet_bi("TB01", "SV001", 3))
-    print("Mượn TB01 lần 2:", muon_thiet_bi("TB01", "SV002", 2))
-    print("Số thiết bị đang mượn:", xem_dang_muon())
+    print("Mượn TB01:", muon_thiet_bi("TB01", "SV001", 3))
+    print("Trả TB01 (giữ 5 ngày):", tra_thiet_bi("TB01", 5))
+    print("Mượn lại TB01:", muon_thiet_bi("TB01", "SV002", 2))
+    print("Trả TB01 khi chưa mượn:", tra_thiet_bi("TB01", 1))
+    print("Trả mã không tồn tại:", tra_thiet_bi("TB99", 1))
